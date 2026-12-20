@@ -30,6 +30,7 @@
 | 🧠 Processing | Gemini analyses the image and returns structured JSON |
 | 📋 Output | Status (PASS / FAIL / REVIEW), defect type, severity, confidence, reason |
 | 📥 Report | Downloadable CSV of all inspections |
+| 🔔 Review routing | An n8n workflow (Webhook, IF, Google Sheets) sends FAIL, REVIEW and ERROR results to a review queue. Tested by replaying real evaluation results (`evals/send_to_n8n.py`) |
 
 ---
 
@@ -71,9 +72,9 @@ Against my assumed targets (false-pass under 5%, false-alarm under 20%), the bas
 - Small sample (50 images) and a single dataset: results are an early signal, not a production claim. One image moves recall by 4 points.
 - Targets (5% and 20%) are my assumptions, not validated with QA professionals.
 - Prompt B was evaluated on 47 of 50 images (3 not run because of API quota) and was written after seeing A's errors on the same images, so the gain is likely overstated.
+- The n8n review workflow was tested by replaying real evaluation results; it is not yet connected to the live app.
 - Free-tier quota (20 requests/day) forced batched evaluation.
 - gemini-flash-latest timed out during testing, so the model is pinned to a fixed version.
-- Uses the deprecated google-generativeai SDK; migration to google-genai is planned.
 
 ---
 
